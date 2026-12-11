@@ -5,6 +5,36 @@
 
 **Open-source alternative to OpusClip** - Transform long-form videos into engaging YouTube Shorts automatically using AI-powered transcription, clip detection, and viral title generation. Built on the powerful [clipsai](https://github.com/ClipsAI/clipsai) library.
 
+## About This Fork
+
+This is a fork of [Shaarav4795/ClippedAI](https://github.com/Shaarav4795/ClippedAI) maintained by [Mario Paolantonio](https://github.com/MarioPao14). On top of the original clip generator, it adds an automated pipeline for producing short-form content:
+
+| Addition | What it does |
+| :-- | :-- |
+| `pipeline.py` | Command-line pipeline: downloads a YouTube video, cuts it into 9:16 shorts and writes a JSON manifest of the results |
+| `publisher.py` | `Publisher` protocol so the manifest can be handed to any upload step |
+| `discover.py` | Searches YouTube without an API key and ranks long videos where speakers stay on camera, to find good sources to clip |
+| `edits.py` | Builds a vertical highlight edit of a football team's latest match: loudest moments first, with a 9:16 frame that follows the ball |
+| `colab/clippedai.ipynb` | Google Colab notebook to run the pipeline in the cloud |
+| `tests/` | Unit tests for the pipeline, discovery and edits modules |
+
+Also: Lilita One subtitle font, title generation with `openai/gpt-oss-20b` on Groq with clear errors when the API fails, and pinned dependencies for Colab.
+
+### Fork Usage
+
+```bash
+# Find clippable source videos
+python discover.py --query "podcast emprendimiento" --top 10
+
+# Download a video and cut it into shorts with a manifest
+python pipeline.py --url "https://www.youtube.com/watch?v=VIDEO_ID" --max-clips 5
+
+# Vertical highlight edit for a team's latest match
+python edits.py --team "PSG" --duration 30
+```
+
+The original documentation follows.
+
 ## Features
 
 - **Smart Clip Detection**: AI identifies the most engaging moments in your videos
